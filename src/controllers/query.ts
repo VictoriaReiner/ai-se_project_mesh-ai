@@ -16,11 +16,11 @@ export const queryDocuments = async (
     return;
   }
 
-  const { answer, sources } = await answerQuestion(req.user!.userId, question);
+  const { answer } = await answerQuestion(req.user!.userId, question);
 
   res.status(200).json({
     success: true,
-    data: { question, answer, sources },
+    data: { answer },
     error: null,
   });
 };

@@ -35,7 +35,7 @@ export const registerUser = async (
     res.status(409).json({
       success: false,
       data: null,
-      error: { message: 'User already exists' },
+      error: { message: 'Email is already in use' },
     });
     return;
   }
@@ -47,7 +47,7 @@ export const registerUser = async (
   // 5. Send back the user WITHOUT the password
   res.status(201).json({
     success: true,
-    data: { id: user._id, email: user.email, name: user.name },
+    data: { userId: user._id, email: user.email, name: user.name },
     error: null,
   });
 };
@@ -91,21 +91,30 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
     success: true,
     data: {
       token,
-      user: { id: user._id, email: user.email, name: user.name },
+      user: { userId: user._id, email: user.email, name: user.name },
     },
     error: null,
   });
 };
 
-export const getCurrentUser = (req: Request, res: Response): void => {
+export const getCurrentUser = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const user = await User.findById(req.user!.userId);
+
+  if (!user) {
+    res.status(401).json({
+      success: false,
+      data: null,
+      error: { message: 'Invalid or expired token' },
+    });
+    return;
+  }
+
   res.status(200).json({
     success: true,
-    data: {
-      userId: 'user_001',
-      email: 'user@example.com',
-      name: 'John Doe',
-      createdAt: '2026-01-01T00:00:00Z',
-    },
+    data: { userId: user._id, email: user.email, name: user.name },
     error: null,
   });
 };

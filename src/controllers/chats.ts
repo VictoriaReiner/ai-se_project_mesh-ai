@@ -68,6 +68,38 @@ export const getChat = async (req: Request, res: Response): Promise<void> => {
     .json({ success: true, data: { chat, messages }, error: null });
 };
 
-export const deleteChat = (req: Request, res: Response): void => {
-  res.status(204).send();
+export const deleteChat = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const userId = req.user!.userId;
+  const chatId = req.params.id;
+
+  if (!mongoose.isValidObjectId(chatId)) {
+    res.status(404).json({
+      success: false,
+      data: null,
+      error: { message: 'Chat not found' },
+    });
+    return;
+  }
+
+  const chat = await Chat.findOne({ _id: chatId, userId });
+  if (!chat) {
+    res.status(404).json({
+      success: false,
+      data: null,
+      error: { message: 'Chat not found' },
+    });
+    return;
+  }
+
+  await Message.deleteMany({ chatId: chat._id });
+  await Chat.deleteOne({ _id: chat._id });
+
+  res.status(200).json({
+    success: true,
+    data: { deleted: true },
+    error: null,
+  });
 };

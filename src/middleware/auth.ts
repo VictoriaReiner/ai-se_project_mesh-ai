@@ -9,7 +9,7 @@ export const auth = (req: Request, res: Response, next: NextFunction): void => {
     res.status(401).json({
       success: false,
       data: null,
-      error: { message: 'Authorization required' },
+      error: { message: 'Invalid or missing authorization token' },
     });
     return;
   }
