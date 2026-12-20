@@ -1,0 +1,102 @@
+.knowledge-base {
+  max-width: 790px;
+  margin: 0 auto;
+  padding: 64px 0;
+  color: #1c1c1c;
+}
+
+.knowledge-base__title {
+  font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 40px;
+}
+
+.knowledge-base__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.knowledge-base__label {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.knowledge-base__status {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.knowledge-base__status_type_error {
+  color: #d9534f;
+}
+
+.knowledge-base__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.knowledge-base__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  background-color: #f2f2f2;
+}
+
+.knowledge-base__file-name {
+  font-size: 16px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.knowledge-base__delete-button {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.knowledge-base__delete-button:hover {
+  opacity: 0.5;
+}
+
+.knowledge-base__save-button {
+  align-self: flex-start;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  background-color: #1c1c1c;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.knowledge-base__save-button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .knowledge-base {
+    padding: 40px 0;
+  }
+
+  .knowledge-base__title {
+    font-size: 30px;
+    margin-bottom: 32px;
+  }
+
+  .knowledge-base__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .knowledge-base__save-button {
+    align-self: stretch;
+  }
+}
