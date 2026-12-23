@@ -44,7 +44,7 @@
 }
 
 @media (max-width: 394px) {
-  .upload-area__label span {
+  .upload-area__label span:not(.upload-area__label_underline) {
     display: none;
   }
 }

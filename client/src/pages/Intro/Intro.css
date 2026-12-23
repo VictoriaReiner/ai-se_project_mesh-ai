@@ -1,0 +1,126 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  /* Stretch to fit viewport vertically */
+  flex-grow: 1;
+
+  /* Center vertically */
+  justify-content: center;
+
+  /* Center horizontally */
+  margin: 0 auto;
+
+  padding: 40px 20px;
+  color: #1c1c1c;
+}
+
+.intro__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 32px;
+  font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.intro__logo-mark {
+  width: 46px;
+  height: auto;
+}
+
+.intro__cards {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  list-style: none;
+}
+
+.intro__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 210px;
+  min-height: 235px;
+  padding: 17px 12px;
+  border-radius: 16px;
+  background-color: #f6f3ff;
+}
+
+.intro__card-icon {
+  width: 106px;
+  height: 108px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.intro__card-text {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.intro__subtitle {
+  margin-bottom: 16px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.intro__start-button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  background-color: #1c1c1c;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.intro__start-button:hover {
+  background-image: linear-gradient(#1c1c1c, #4a4264);
+}
+
+@media (max-width: 710px) {
+  .intro {
+    max-width: 400px;
+    align-items: center;
+  }
+
+  .intro__title {
+    margin-bottom: 48px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .intro__logo-mark {
+    display: none;
+  }
+
+  .intro__cards {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .intro__card {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-height: 141px;
+  }
+
+  .intro__card-icon {
+    flex-shrink: 0;
+  }
+
+  .intro__subtitle {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .intro__start-button {
+    align-self: stretch;
+    padding: 14px 16px;
+  }
+}

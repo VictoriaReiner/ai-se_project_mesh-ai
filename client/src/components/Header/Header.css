@@ -1,0 +1,84 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.header__logo {
+  width: 100px;
+  height: auto;
+}
+
+.header__nav {
+  display: flex;
+  gap: 16px;
+}
+
+.header__link {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.2;
+  color: #1c1c1c;
+  text-decoration: none;
+}
+
+.header__link:hover {
+  background-color: #f4f2fc;
+}
+
+.header__link_active,
+.header__link_active:hover {
+  background-color: #e7e3f6;
+}
+
+/* ---------- Mobile menu ---------- */
+
+.header__menu-btn {
+  display: none;
+  width: 24px;
+  height: 24px;
+  background-image: url("../../assets/menu.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+@media (max-width: 1199.98px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 101;
+    justify-content: flex-start;
+    gap: 20px;
+    height: 60px;
+    border-bottom: 1px solid rgb(0 0 0 / 0.1);
+    background-color: #fff;
+  }
+
+  .header__menu-btn {
+    display: block;
+  }
+
+  /* Nav is hidden by default on mobile */
+  .header__nav {
+    position: fixed;
+    top: 60px; /* same as the header height */
+    bottom: 0;
+    left: 0;
+    width: 75%;
+    max-width: 255px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 8px 64px;
+    display: none;
+    background-color: #fff;
+  }
+
+  /* Shown when the menu is open */
+  .header__nav_mobile {
+    display: flex;
+  }
+}
